@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=Doto:wght@700;900&family=Kodchasan:wght@500;600;700&family=Anuphan:wght@300;400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="typing.css?v=1">
+  <link rel="stylesheet" href="typing.css?v=2">
 </head>
 <body class="tb-page">
 
@@ -51,6 +51,7 @@
       <ul class="tb-how">
         <li><span>⌨️</span>พิมพ์คำที่ขึ้นบนจอให้ถูก ระบบจะโจมตีให้อัตโนมัติ</li>
         <li><span>⏱️</span>ต้องพิมพ์ให้ทันก่อนแถบเวลาหมด ไม่งั้นศัตรูจะโจมตีเรา</li>
+        <li><span>⚡</span>ระวัง! ศัตรูจะชาร์จพลังโจมตีเองด้วย ยิ่งพิมพ์โดนเร็ว ยิ่งขัดจังหวะการชาร์จได้</li>
         <li><span>🔥</span>พิมพ์ถูกต่อเนื่องเป็น COMBO ดาเมจแรงขึ้น และได้ฟื้นพลัง</li>
         <li><span>👾</span>ชนะศัตรูให้ครบ 5 ตัว รวมถึงบอสใหญ่!</li>
       </ul>
@@ -83,6 +84,8 @@
           <div class="f-name" id="tbFoeName">BUG</div>
           <div class="hp foe-hp"><span id="tbFoeHp"></span></div>
           <div class="hp-num mono"><b id="tbFoeHpNum">60</b>/<span id="tbFoeHpMax">60</span></div>
+          <div class="charge"><span id="tbCharge"></span></div>
+          <div class="charge-lbl mono">⚔ ENEMY ATTACK</div>
         </div>
         <div class="tb-laser" id="tbLaser"></div>
         <div class="tb-banner" id="tbBanner"></div>
@@ -126,6 +129,6 @@
 
   <div id="toast"></div>
 
-  <script src="typing.js?v=1"></script>
+  <script src="typing.js?v=2"></script>
 </body>
 </html>

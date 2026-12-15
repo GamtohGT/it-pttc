@@ -89,11 +89,12 @@ const WORDS = {
 
 /* ศัตรู 5 ตัว: เวลาต่อคำลดลง ดาเมจแรงขึ้น */
 const FOES = [
-  { ic: '👾', name: 'BUG',         hp: 60,  time: 8.0, dmg: 10, tiers: [0] },
-  { ic: '🦠', name: 'VIRUS',       hp: 80,  time: 7.0, dmg: 12, tiers: [0, 1] },
-  { ic: '🐛', name: 'WORM',        hp: 100, time: 6.5, dmg: 14, tiers: [1] },
-  { ic: '🕷️', name: 'SPYWARE',     hp: 120, time: 6.0, dmg: 16, tiers: [1, 2] },
-  { ic: '💀', name: 'BOSS HACKER', hp: 170, time: 6.0, dmg: 20, tiers: [1, 2, 2] },
+  // time = เวลาต่อคำ, dmg = ดาเมจเมื่อพิมพ์ไม่ทัน, atk/atkDmg = ศัตรูชาร์จพลังโจมตีเองทุก ๆ atk วินาที
+  { ic: '👾', name: 'BUG',         hp: 60,  time: 8.0, dmg: 10, atk: 7.0, atkDmg: 5,  tiers: [0] },
+  { ic: '🦠', name: 'VIRUS',       hp: 80,  time: 7.0, dmg: 12, atk: 6.0, atkDmg: 6,  tiers: [0, 1] },
+  { ic: '🐛', name: 'WORM',        hp: 100, time: 6.5, dmg: 14, atk: 5.5, atkDmg: 7,  tiers: [1] },
+  { ic: '🕷️', name: 'SPYWARE',     hp: 120, time: 6.0, dmg: 16, atk: 5.0, atkDmg: 8,  tiers: [1, 2] },
+  { ic: '💀', name: 'BOSS HACKER', hp: 170, time: 6.0, dmg: 20, atk: 4.5, atkDmg: 10, tiers: [1, 2, 2] },
 ];
 const ME_MAX = 100;
 
@@ -139,19 +140,23 @@ function startBattle() {
     combo: 0, maxCombo: 0, words: 0, chars: 0,
     keys: 0, errs: 0, prevLen: 0,
     activeMs: 0, lastTs: 0, paused: true, over: false, wrongLangWarned: false,
+    charge: 0, rage: false, hurtBy: '',
   };
   showScreen('arena');
   updateMe();
   loadFoe(0);
   $('#tbInput').value = '';
   $('#tbInput').focus();
-  raf = requestAnimationFrame(loop);
+  G.lastTs = performance.now();
+  raf = setInterval(loop, 50);
 }
-function stopBattle() { cancelAnimationFrame(raf); if (G) G.over = true; }
+function stopBattle() { clearInterval(raf); if (G) G.over = true; }
 
 function loadFoe(i) {
   const f = FOES[i];
-  G.foeIdx = i; G.foeHp = f.hp; G.paused = true;
+  G.foeIdx = i; G.foeHp = f.hp; G.paused = true; G.charge = 0; G.rage = false;
+  $('#tbFoe').classList.remove('rage');
+  updateCharge();
   const foe = $('#tbFoe');
   foe.classList.remove('dead', 'hit');
   $('#tbFoeIc').textContent = f.ic;
@@ -184,21 +189,26 @@ function nextWord() {
 }
 
 /* ---------- ลูปเวลา ---------- */
-function loop(ts) {
-  if (!G || G.over) return;
-  const dt = G.lastTs ? Math.min(100, ts - G.lastTs) : 0;
+function loop() {
+  if (!G || G.over) return clearInterval(raf);
+  const ts = performance.now();
+  const dt = Math.min(250, ts - G.lastTs);   // กันกระโดดถ้าแท็บถูกพักไว้
   G.lastTs = ts;
   if (!G.paused) {
     G.activeMs += dt;
     G.timeLeft -= dt / 1000;
-    if (G.timeLeft <= 0) foeAttack();
+    if (G.timeLeft <= 0) { foeAttack(); if (G.over) return; }
+    // ศัตรูชาร์จพลังโจมตีเอง (ยิ่งพิมพ์ช้า ยิ่งโดนบ่อย)
+    const f = FOES[G.foeIdx];
+    G.charge += dt / 1000 / (f.atk * (G.rage ? 0.65 : 1));
+    if (G.charge >= 1) { G.charge = 0; foeSpecial(); if (G.over) return; }
+    updateCharge();
     const ratio = Math.max(0, G.timeLeft / G.timeMax);
-    $('#tbTimer span').style.transform = `scaleX(${ratio})`;
+    $('#tbTimer').style.transform = `scaleX(${ratio})`;
     $('.tb-timer').classList.toggle('danger', ratio < .3);
     $('#tbTime').textContent = Math.floor(G.activeMs / 1000);
     $('#tbLiveWpm').textContent = calcWpm();
   }
-  raf = requestAnimationFrame(loop);
 }
 const calcWpm = () => G.activeMs < 2000 ? 0 : Math.round((G.chars / 5) / (G.activeMs / 60000));
 
@@ -254,7 +264,16 @@ function hitFoe() {
   if (crit) toast(`🔥 COMBO x${G.combo}! โจมตีคริติคอล + ฟื้นพลัง 10 HP`);
   updateFoe();
 
+  G.charge = Math.max(0, G.charge - 0.2);    // โจมตีโดน = ขัดจังหวะการชาร์จของศัตรู
+  updateCharge();
   if (G.foeHp <= 0) return foeDown();
+  const f = FOES[G.foeIdx];
+  if (!G.rage && G.foeIdx === FOES.length - 1 && G.foeHp <= f.hp / 2) {
+    G.rage = true;
+    $('#tbFoe').classList.add('rage');
+    banner('😡 RAGE MODE!<small>บอสโกรธแล้ว! โจมตีเร็วขึ้น</small>');
+    sfx.hurt();
+  }
   nextWord();
 }
 
@@ -262,6 +281,7 @@ function foeAttack() {
   const f = FOES[G.foeIdx];
   G.combo = 0; $('#tbCombo').textContent = 0;
   G.meHp = Math.max(0, G.meHp - f.dmg);
+  G.hurtBy = f.name;
   fire('#tbFoe', '#tbMe', 'foe-fire');
   sfx.hurt();
   floatDmg('#tbMe', `-${f.dmg}`, 'var(--red)');
@@ -270,6 +290,29 @@ function foeAttack() {
   updateMe();
   if (G.meHp <= 0) return endBattle(false);
   nextWord();
+}
+
+/* ศัตรูใช้ท่าพิเศษเมื่อชาร์จเต็ม — ดาเมจน้อยกว่า แต่ไม่ล้างคำที่กำลังพิมพ์ */
+const FOE_MOVES = ['⚡ ช็อตไฟฟ้า', '🔥 ปล่อยไวรัส', '💣 ระเบิดโค้ด', '🌀 สแปมป๊อปอัป', '☠️ แฮกระบบ'];
+function foeSpecial() {
+  const f = FOES[G.foeIdx];
+  const dmg = f.atkDmg + (G.rage ? 4 : 0);
+  G.meHp = Math.max(0, G.meHp - dmg);
+  G.hurtBy = f.name;
+  fire('#tbFoe', '#tbMe', 'foe-fire');
+  sfx.hurt();
+  floatDmg('#tbMe', `-${dmg}`, 'var(--red)');
+  floatDmg('#tbFoe', FOE_MOVES[G.foeIdx], 'var(--yellow)', false, 'move');
+  const arena = $('#tbArena');
+  arena.classList.remove('shake', 'flash'); void arena.offsetWidth; arena.classList.add('shake', 'flash');
+  updateMe();
+  if (G.meHp <= 0) endBattle(false);
+}
+function updateCharge() {
+  const el = $('#tbCharge');
+  if (!el) return;
+  el.style.width = Math.min(100, G.charge * 100) + '%';
+  $('#tbFoe .charge').classList.toggle('warn', G.charge > .75);
 }
 
 function foeDown() {
@@ -287,9 +330,9 @@ function fire(fromSel, toSel, cls) {
   laser.className = 'tb-laser'; void laser.offsetWidth; laser.classList.add(cls);
   setTimeout(() => { to.classList.remove('hit'); void to.offsetWidth; to.classList.add('hit'); }, 150);
 }
-function floatDmg(sel, txt, color, crit) {
+function floatDmg(sel, txt, color, crit, cls = '') {
   const host = $(sel), d = document.createElement('div');
-  d.className = 'dmg' + (crit ? ' crit' : '');
+  d.className = 'dmg' + (crit ? ' crit' : '') + (cls ? ' ' + cls : '');
   d.textContent = txt; d.style.color = color;
   d.style.left = (30 + Math.random() * 30) + '%';
   host.appendChild(d); setTimeout(() => d.remove(), 900);
@@ -313,7 +356,7 @@ function updateFoe() {
 function endBattle(win) {
   if (G.over) return;
   G.over = true; G.paused = true;
-  cancelAnimationFrame(raf);
+  clearInterval(raf);
   const wpm = calcWpm();
   const acc = G.keys ? Math.round((G.keys - G.errs) / G.keys * 100) : 0;
   const foes = win ? FOES.length : G.foeIdx;
@@ -328,7 +371,7 @@ function endBattle(win) {
   $('#tbResTitle').textContent = win ? 'VICTORY!' : 'GAME OVER';
   $('#tbResSub').textContent = win
     ? 'ปราบไวรัสได้ครบทุกตัว! น้องปกป้องระบบได้สำเร็จ 🛡️'
-    : `โดน ${FOES[G.foeIdx].name} โจมตีจนพลังหมด... ลองใหม่อีกครั้งนะ 💪`;
+    : G.meHp > 0 ? 'ยอมแพ้ก่อน... ไว้มาสู้ใหม่นะ 💪' : `โดน ${FOES[G.foeIdx].name} โจมตีจนพลังหมด... ลองใหม่อีกครั้งนะ 💪`;
   $('#tbResWpm').textContent = wpm;
   $('#tbResRank').textContent = rank;
   $('#tbResAcc').textContent = acc + '%';

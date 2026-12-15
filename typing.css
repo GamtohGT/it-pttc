@@ -139,3 +139,14 @@ kbd { font-family: var(--f-mono); font-size: 12px; padding: 1px 7px; border: 1px
   .tb-back { padding: 6px 12px; font-size: 13px; }
   .tb-page .logo-text { display: none; }
 }
+
+/* ===== แถบชาร์จโจมตีของศัตรู ===== */
+.charge { height: 6px; max-width: 240px; margin: 10px auto 0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,225,77,.35); overflow: hidden; }
+.charge span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--yellow), #ff8a3d); box-shadow: 0 0 8px var(--yellow); }
+.charge.warn { border-color: var(--red); }
+.charge.warn span { background: var(--red); box-shadow: 0 0 12px var(--red); animation: blink .3s infinite; }
+.charge-lbl { font-size: 10px; color: var(--yellow); margin-top: 3px; letter-spacing: 1px; }
+.foe.rage .f-avatar { filter: drop-shadow(0 0 24px var(--red)) drop-shadow(0 0 50px var(--red)) hue-rotate(-20deg) saturate(1.6); animation: hover .8s ease-in-out infinite; }
+.foe.rage .f-name { animation: blink .5s infinite; }
+.dmg { white-space: nowrap; }
+.dmg.move { font-family: var(--f-thh); font-size: 20px; top: -6%; left: 10% !important; }
