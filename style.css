@@ -616,3 +616,25 @@ a.qr-card:hover .qr-frame { box-shadow: 0 0 18px var(--cyan), 0 0 40px rgba(66,1
 }
 .qr-chat .qr-btn { background: #06c755; color: #fff; box-shadow: 0 0 10px #06c755, 0 0 24px rgba(6,199,85,.45); }
 a.qr-card:hover .qr-btn { filter: brightness(1.15); }
+
+/* ===== Follow us: 4 การ์ด ===== */
+.social-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.social { padding: 0 18px 22px; }
+.sc-bar { margin: 0 -18px; }
+.sc-qr { width: 160px; }
+.sc-title b { font-size: 18px; }
+.sc-tt2 { --c1: #fe2c55; --c2: #25f4ee; --glow: rgba(254,44,85,.45); --tint: rgba(37,244,238,.1); }
+.sc-tt2 .sc-ic { box-shadow: -3px -3px 0 rgba(254,44,85,.8), 3px 3px 0 rgba(37,244,238,.8); }
+.sc-tt2 .sc-btn { color: #fff; }
+.sc-tag { font-family: var(--f-mono); font-size: 9px; padding: 3px 6px; color: var(--yellow); border: 1px solid var(--yellow); letter-spacing: 1px; }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin: 0 auto; }
+}
+@media (max-width: 900px) {
+  .social-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; gap: 18px; }
+  .social { padding: 0 24px 26px; }
+  .sc-bar { margin: 0 -24px; }
+  .sc-qr { width: 110px; }
+}
+.sc-tag { position: absolute; top: 10px; right: 12px; z-index: 2; background: rgba(0,0,0,.5); font-size: 10px; }
+.sc-tt2 .sc-arrow { visibility: hidden; }
