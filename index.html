@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Pathum Tech | แผนกวิชาเทคโนโลยีสารสนเทศ</title>
+  <meta name="description" content="แผนกวิชาเทคโนโลยีสารสนเทศ วิทยาลัยเทคนิคปทุมธานี เปิดรับ ปวช. และ ปวส. (เปิดรับปีแรก)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=Doto:wght@700;900&family=Kodchasan:wght@500;600;700&family=Anuphan:wght@300;400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Boot screen ===== -->
+  <div id="boot">
+    <div class="boot-inner">
+      <pre id="bootText"></pre>
+      <div class="boot-bar"><span id="bootFill"></span></div>
+    </div>
+  </div>
+
+  <div class="scanlines"></div>
+  <div class="grid-floor"></div>
+
+  <!-- ===== HUD XP (ติดอยู่มุมจอ) ===== -->
+  <div id="hud" title="สะสม XP จากการเล่นเกม">
+    <div class="hud-rank" id="hudRank">ROOKIE</div>
+    <div class="hud-bar"><span id="hudFill"></span></div>
+    <div class="hud-xp"><span id="hudXp">0</span> XP</div>
+  </div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="nav">
+    <a href="#home" class="logo">
+      <img src="assets/logo.png" alt="โลโก้แผนกวิชาเทคโนโลยีสารสนเทศ" class="logo-img">
+      <span class="logo-text">PATHUM<b>TECH</b></span>
+    </a>
+    <nav id="menu">
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#programs">หลักสูตร</a>
+      <a href="#learn">เรียนอะไร</a>
+      <a href="#career">อาชีพ</a>
+      <a href="#games" class="nav-game">GAME ZONE</a>
+      <a href="#join">สมัครเรียน</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="เมนู"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <canvas id="net"></canvas>
+    <div class="hero-content">
+      <div class="hero-logo">
+        <span class="ring r1"></span><span class="ring r2"></span>
+        <img src="assets/logo.png" alt="โลโก้แผนก IT วิทยาลัยเทคนิคปทุมธานี">
+      </div>
+      <p class="tag mono">&gt; SYSTEM.INIT( "IT_DEPARTMENT" )</p>
+      <h1 class="glitch" data-text="INFORMATION TECHNOLOGY">INFORMATION TECHNOLOGY</h1>
+      <h2 class="hero-th">แผนกวิชาเทคโนโลยีสารสนเทศ</h2>
+      <p class="hero-college">วิทยาลัยเทคนิคปทุมธานี</p>
+      <p class="typing mono"><span id="typed"></span><span class="caret">_</span></p>
+      <div class="hero-badges">
+        <span class="chip">ปวช. เปิดรับสมัคร</span>
+        <span class="chip chip-hot">ปวส. เปิดรับปีแรก!</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#programs" class="btn btn-primary">ดูหลักสูตร</a>
+        <a href="#games" class="btn btn-ghost">▶ เล่นเกม</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint mono">SCROLL ▼</a>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section">
+    <div class="sec-head reveal">
+      <span class="sec-no">01</span>
+      <h2 class="sec-title">ABOUT <em>US</em></h2>
+      <p class="sec-sub">ทำไมต้องเรียน IT ที่นี่?</p>
+    </div>
+
+    <div class="about-wrap">
+      <div class="terminal reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>root@it-pathum:~</span></div>
+        <pre class="term-body mono" id="termBody"></pre>
+      </div>
+
+      <div class="why-grid">
+        <div class="why reveal"><div class="why-ic">⚡</div><h3>เรียนจริง ทำจริง</h3><p>เน้นปฏิบัติในห้องแล็บคอมพิวเตอร์ ได้ลงมือเขียนโค้ด ต่อเน็ตเวิร์ก ประกอบคอมฯ ด้วยตัวเอง</p></div>
+        <div class="why reveal"><div class="why-ic">🏆</div><h3>ประกวดแข่งขัน</h3><p>เปิดโอกาสให้นักเรียนส่งผลงานเข้าแข่งขันทักษะวิชาชีพและโครงงานสิ่งประดิษฐ์</p></div>
+        <div class="why reveal"><div class="why-ic">🤝</div><h3>ฝึกงานในสถานประกอบการ</h3><p>มีประสบการณ์ทำงานจริงก่อนจบ พร้อมเข้าสู่ตลาดแรงงานด้านไอที</p></div>
+        <div class="why reveal"><div class="why-ic">🚀</div><h3>ต่อยอดได้ไกล</h3><p>จบแล้วทำงานได้ทันที หรือเรียนต่อ ปวส. / ปริญญาตรี ด้านคอมพิวเตอร์และไอที</p></div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b class="count" data-to="2">0</b><span>ระดับที่เปิดสอน</span></div>
+      <div class="stat"><b class="count" data-to="5">0</b><span>ปี เส้นทาง ปวช.→ปวส.</span></div>
+      <div class="stat"><b class="count" data-to="100" data-suffix="%">0</b><span>ลงมือปฏิบัติจริง</span></div>
+      <div class="stat"><b class="count" data-to="8" data-suffix="+">0</b><span>สายอาชีพรองรับ</span></div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAMS ===== -->
+  <section id="programs" class="section">
+    <div class="sec-head reveal">
+      <span class="sec-no">02</span>
+      <h2 class="sec-title">PROGRAMS</h2>
+      <p class="sec-sub">หลักสูตรที่เปิดรับสมัคร</p>
+    </div>
+
+    <div class="prog-grid">
+      <article class="prog reveal">
+        <div class="prog-glow"></div>
+        <div class="prog-level">LEVEL 01</div>
+        <h3>ปวช.</h3>
+        <p class="prog-full">ประกาศนียบัตรวิชาชีพ<br>สาขาวิชาเทคโนโลยีสารสนเทศ</p>
+        <ul class="prog-list">
+          <li><span>ระยะเวลา</span><b>3 ปี</b></li>
+          <li><span>รับผู้จบ</span><b>ม.3 หรือเทียบเท่า</b></li>
+          <li><span>จุดเด่น</span><b>ปูพื้นฐานคอม + โค้ด</b></li>
+        </ul>
+        <a href="#join" class="btn btn-primary btn-block">สนใจสมัคร ปวช.</a>
+      </article>
+
+      <article class="prog prog-new reveal">
+        <div class="prog-ribbon">NEW · เปิดรับปีแรก</div>
+        <div class="prog-glow"></div>
+        <div class="prog-level">LEVEL 02</div>
+        <h3>ปวส.</h3>
+        <p class="prog-full">ประกาศนียบัตรวิชาชีพชั้นสูง<br>สาขาวิชาเทคโนโลยีสารสนเทศ</p>
+        <ul class="prog-list">
+          <li><span>ระยะเวลา</span><b>2 ปี</b></li>
+          <li><span>รับผู้จบ</span><b>ปวช. หรือ ม.6</b></li>
+          <li><span>จุดเด่น</span><b>เจาะลึกระดับมืออาชีพ</b></li>
+        </ul>
+        <a href="#join" class="btn btn-hot btn-block">เป็นรุ่นแรก! สมัคร ปวส.</a>
+      </article>
+    </div>
+
+    <div class="path reveal">
+      <div class="path-node">ม.3</div><div class="path-line"></div>
+      <div class="path-node on">ปวช. IT</div><div class="path-line"></div>
+      <div class="path-node on hot">ปวส. IT</div><div class="path-line"></div>
+      <div class="path-node">ปริญญาตรี / ทำงาน</div>
+    </div>
+  </section>
+
+  <!-- ===== LEARN ===== -->
+  <section id="learn" class="section">
+    <div class="sec-head reveal">
+      <span class="sec-no">03</span>
+      <h2 class="sec-title">SKILL <em>TREE</em></h2>
+      <p class="sec-sub">มาเรียนแล้วจะได้สกิลอะไรบ้าง</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill reveal"><div class="skill-ic">&lt;/&gt;</div><h3>Programming</h3><p>เขียนโปรแกรม Python, C, Java ฝึกคิดเป็นระบบ</p></div>
+      <div class="skill reveal"><div class="skill-ic">🌐</div><h3>Web Development</h3><p>สร้างเว็บไซต์ด้วย HTML, CSS, JavaScript แบบนี้แหละ!</p></div>
+      <div class="skill reveal"><div class="skill-ic">🔌</div><h3>Network</h3><p>เข้าหัวสาย LAN ตั้งค่าเราเตอร์ ดูแลระบบเครือข่าย</p></div>
+      <div class="skill reveal"><div class="skill-ic">🗄️</div><h3>Database</h3><p>ออกแบบและจัดการฐานข้อมูลด้วย SQL</p></div>
+      <div class="skill reveal"><div class="skill-ic">🖥️</div><h3>Hardware</h3><p>ประกอบ ซ่อม บำรุงรักษาคอมพิวเตอร์</p></div>
+      <div class="skill reveal"><div class="skill-ic">🎨</div><h3>Graphic &amp; Multimedia</h3><p>ออกแบบกราฟิก ตัดต่อวิดีโอ ทำสื่อดิจิทัล</p></div>
+      <div class="skill reveal"><div class="skill-ic">📡</div><h3>IoT</h3><p>เขียนโปรแกรมควบคุมบอร์ดและเซนเซอร์ เชื่อมต่ออุปกรณ์อัจฉริยะ</p></div>
+      <div class="skill reveal"><div class="skill-ic">🛡️</div><h3>Cyber Security</h3><p>รู้ทันภัยไซเบอร์ ป้องกันระบบและข้อมูล</p></div>
+    </div>
+  </section>
+
+  <!-- ===== CAREER ===== -->
+  <section id="career" class="section">
+    <div class="sec-head reveal">
+      <span class="sec-no">04</span>
+      <h2 class="sec-title">CAREER <em>PATH</em></h2>
+      <p class="sec-sub">จบไปแล้วทำอะไรได้บ้าง</p>
+    </div>
+    <p class="career-hint">🖱️ ชี้เมาส์ (หรือแตะ) ที่อาชีพ เพื่อดูรายละเอียด</p>
+    <div class="career-cloud reveal">
+      <span>Programmer</span><span>Web Developer</span><span>Network Admin</span>
+      <span>IT Support</span><span>Graphic Designer</span><span>Game Developer</span>
+      <span>Database Admin</span><span>Content Creator</span><span>YouTuber สายเทค</span>
+      <span>Cyber Security</span><span>ช่างคอมพิวเตอร์</span><span>เจ้าของธุรกิจออนไลน์</span>
+    </div>
+  </section>
+
+  <!-- ===== GAMES ===== -->
+  <section id="games" class="section">
+    <div class="sec-head reveal">
+      <span class="sec-no">05</span>
+      <h2 class="sec-title">GAME <em>ZONE</em></h2>
+      <p class="sec-sub">ลองเล่นเก็บ XP แล้วดูว่าน้อง ๆ เลเวลไหน!</p>
+    </div>
+
+    <div class="game-tabs reveal">
+      <button class="gtab active" data-game="memo">🃏 จับคู่การ์ด</button>
+      <button class="gtab" data-game="robot">🤖 หุ่นยนต์หาแบต</button>
+      <button class="gtab" data-game="bug">🐞 BUG HUNTER</button>
+      <button class="gtab" data-game="match">🎯 สายไหนใช่เรา</button>
+    </div>
+
+    <div class="game-screen reveal">
+      <!-- MEMORY MATCH -->
+      <div class="game active" id="g-memo">
+        <div class="g-top"><span class="mono">MOVES <b id="mmMoves">0</b></span><span class="mono">PAIRS <b id="mmPairs">0</b>/8</span><span class="mono">TIME <b id="mmTime">0</b>s</span></div>
+        <p class="b-help">เปิดการ์ดทีละ 2 ใบ หาคู่ที่เหมือนกันให้ครบ ยิ่งเร็ว ยิ่งได้ XP เยอะ!</p>
+        <div class="memo-board" id="mmBoard"><div class="result"><div class="big">16</div><p>การ์ดรอน้องอยู่ กด START เลย!</p></div></div>
+        <div class="g-foot"><button class="btn btn-primary" id="mmStart">START</button></div>
+      </div>
+
+      <!-- ROBOT -->
+      <div class="game" id="g-robot">
+        <div class="g-top"><span class="mono">LEVEL <b id="rbLevel">1</b>/4</span><span class="mono">COMMANDS <b id="rbCount">0</b></span></div>
+        <p class="b-help">พาหุ่นยนต์ 🤖 ไปเก็บแบตเตอรี่ 🔋 — กดลูกศรเรียงคำสั่ง แล้วกด <b>▶ RUN</b><br><small>(นี่แหละคือ "การเขียนโปรแกรม" แบบง่ายที่สุด!)</small></p>
+        <div class="robot-wrap">
+          <div class="robot-grid" id="rbGrid"></div>
+          <div class="robot-side">
+            <div class="rb-queue" id="rbQueue"><span class="rb-empty">ยังไม่มีคำสั่ง...</span></div>
+            <div class="rb-pad">
+              <button class="rb-btn" data-d="U">⬆</button>
+              <button class="rb-btn" data-d="L">⬅</button>
+              <button class="rb-btn" data-d="D">⬇</button>
+              <button class="rb-btn" data-d="R">➡</button>
+            </div>
+            <div class="rb-actions">
+              <button class="btn btn-ghost" id="rbUndo">↶ ลบ</button>
+              <button class="btn btn-ghost" id="rbClear">ล้าง</button>
+              <button class="btn btn-primary" id="rbRun">▶ RUN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUG HUNTER -->
+      <div class="game" id="g-bug">
+        <div class="g-top"><span class="mono">BUGS <b id="bugScore">0</b></span><span class="mono">TIME <b id="bugTime">20</b>s</span></div>
+        <p class="b-help">บั๊ก 🐞 กำลังบุกโค้ด! คลิกจับให้ไวที่สุดใน 20 วินาที (ระวังอย่ากดโดน ✅ โค้ดดี)</p>
+        <div class="bug-board" id="bugBoard"></div>
+        <div class="g-foot"><button class="btn btn-primary" id="bugStart">START</button></div>
+      </div>
+
+      <!-- MATCH -->
+      <div class="game" id="g-match">
+        <div class="g-top"><span class="mono">PERSONALITY.SCAN</span><span class="mono">STEP <b id="mStep">0</b>/5</span></div>
+        <h3 class="q-text" id="mText">ตอบ 5 ข้อ แล้วระบบจะวิเคราะห์ว่าน้องเหมาะกับสาย IT แบบไหน</h3>
+        <div class="q-opts" id="mOpts"></div>
+        <div class="g-foot"><button class="btn btn-primary" id="mStart">SCAN ME</button></div>
+      </div>
+    </div>
+
+    <div class="ranks reveal">
+      <div class="rank" data-min="0">🐣 ROOKIE<small>0 XP</small></div>
+      <div class="rank" data-min="150">💻 CODER<small>150 XP</small></div>
+      <div class="rank" data-min="400">🛡️ HACKER<small>400 XP</small></div>
+      <div class="rank" data-min="800">🚀 IT MASTER<small>800 XP</small></div>
+    </div>
+  </section>
+
+  <!-- ===== JOIN ===== -->
+  <section id="join" class="section join">
+    <div class="join-box reveal">
+      <p class="mono tag">&gt; READY_TO_JOIN = TRUE</p>
+      <h2 class="glitch small" data-text="JOIN THE SYSTEM">JOIN THE SYSTEM</h2>
+      <p class="join-th">มาเป็นส่วนหนึ่งของครอบครัว IT วิทยาลัยเทคนิคปทุมธานี</p>
+      <div class="join-grid">
+        <div class="join-card"><b>ปวช. IT</b><span>รับผู้จบ ม.3</span></div>
+        <div class="join-card hot"><b>ปวส. IT</b><span>รับผู้จบ ปวช. / ม.6 · รุ่นที่ 1</span></div>
+      </div>
+
+      <div class="qr-grid">
+        <div class="qr-card">
+          <div class="qr-frame"><img src="assets/qr-apply.png" alt="QR Code สมัครเรียน ปีการศึกษา 2570"><span class="qr-scan"></span></div>
+          <h3>สแกนสมัครเรียน</h3>
+          <p>ปีการศึกษา 2570</p>
+        </div>
+        <div class="qr-card qr-chat">
+          <div class="qr-frame"><img src="assets/qr-openchat.png" alt="QR Code LINE OpenChat สอบถามข้อมูล"><span class="qr-scan"></span></div>
+          <h3>LINE OpenChat</h3>
+          <p>สอบถามข้อมูลการรับสมัคร</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div>📍 แผนกวิชาเทคโนโลยีสารสนเทศ วิทยาลัยเทคนิคปทุมธานี</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot mono">
+    <span>© IT DEPARTMENT · วิทยาลัยเทคนิคปทุมธานี</span>
+    <span class="blink">● ONLINE</span>
+  </footer>
+
+  <div id="toast"></div>
+  <div id="careerTip" role="tooltip"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
