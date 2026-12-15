@@ -211,12 +211,31 @@ function toast(msg) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
 renderXP();
-// ดับเบิลคลิกที่ HUD เพื่อรีเซ็ต XP (สำหรับให้เด็กคนต่อไปเล่น)
-$('#hud').addEventListener('dblclick', () => {
-  if (!confirm('รีเซ็ต XP เพื่อให้คนต่อไปเล่นใช่ไหม?')) return;
-  xp = 0; try { localStorage.setItem('itpt_xp', 0); } catch (e) {}
-  renderXP(); toast('รีเซ็ต XP แล้ว พร้อมสำหรับผู้เล่นคนใหม่!');
+// ปุ่มรีเซ็ตคะแนน (สำหรับบูธแนะแนว ให้เด็กคนต่อไปเริ่มใหม่) — กด 2 ครั้งเพื่อยืนยัน กันกดพลาด
+$$('.xp-reset').forEach(btn => {
+  const label = btn.textContent;
+  let armT;
+  btn.addEventListener('click', () => {
+    if (!btn.classList.contains('armed')) {
+      btn.classList.add('armed');
+      btn.textContent = btn.classList.contains('hud-reset') ? 'ยืนยัน?' : '⚠️ กดอีกครั้งเพื่อยืนยันการรีเซ็ต';
+      sfx.tick();
+      armT = setTimeout(() => { btn.classList.remove('armed'); btn.textContent = label; }, 3000);
+      return;
+    }
+    clearTimeout(armT);
+    btn.classList.remove('armed'); btn.textContent = label;
+    resetAll();
+  });
 });
+function resetAll() {
+  Object.values(stoppers).forEach(fn => fn());
+  xp = 0; try { localStorage.setItem('itpt_xp', 0); } catch (e) {}
+  renderXP();
+  if (typeof newPlayerReset === 'function') newPlayerReset();
+  toast('🔄 รีเซ็ตแล้ว! พร้อมสำหรับผู้เล่นคนใหม่');
+  sfx.ok();
+}
 
 /* ---------- แท็บเกม ---------- */
 const stoppers = {};
@@ -518,3 +537,26 @@ const CAREERS = {
   document.addEventListener('click', hide);
   addEventListener('scroll', hide, { passive: true });
 })();
+
+/* ---------- รีเซ็ตทุกเกมกลับสู่สถานะเริ่มต้น (เรียกจาก resetAll) ---------- */
+function newPlayerReset() {
+  // จับคู่การ์ด
+  clearInterval(mmTimer);
+  $('#mmMoves').textContent = 0; $('#mmPairs').textContent = 0; $('#mmTime').textContent = 0;
+  $('#mmBoard').innerHTML = '<div class="result"><div class="big">16</div><p>การ์ดรอน้องอยู่ กด START เลย!</p></div>';
+  $('#mmStart').textContent = 'START';
+  // หุ่นยนต์
+  rbLv = 0; rbQ = []; rbBusy = false; rbRenderQ(); rbLoad();
+  // Bug Hunter
+  $$('#bugBoard .bug, #bugBoard .result, #bugBoard .float-txt').forEach(e => e.remove());
+  $('#bugScore').textContent = 0; $('#bugTime').textContent = 20;
+  $('#bugStart').textContent = 'START'; $('#bugStart').style.display = '';
+  // สายไหนใช่เรา
+  mGiven = false;
+  $('#mStep').textContent = 0; $('#mOpts').innerHTML = '';
+  $('#mText').textContent = 'ตอบ 5 ข้อ แล้วระบบจะวิเคราะห์ว่าน้องเหมาะกับสาย IT แบบไหน';
+  $('#mStart').textContent = 'SCAN ME'; $('#mStart').style.display = '';
+  // กลับไปแท็บแรก
+  $$('.gtab').forEach((x, i) => x.classList.toggle('active', i === 0));
+  $$('.game').forEach((g, i) => g.classList.toggle('active', i === 0));
+}

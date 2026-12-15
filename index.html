@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=Doto:wght@700;900&family=Kodchasan:wght@500;600;700&family=Anuphan:wght@300;400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -25,10 +25,13 @@
   <div class="grid-floor"></div>
 
   <!-- ===== HUD XP (ติดอยู่มุมจอ) ===== -->
-  <div id="hud" title="สะสม XP จากการเล่นเกม">
+  <div id="hud">
     <div class="hud-rank" id="hudRank">ROOKIE</div>
     <div class="hud-bar"><span id="hudFill"></span></div>
-    <div class="hud-xp"><span id="hudXp">0</span> XP</div>
+    <div class="hud-row">
+      <div class="hud-xp"><span id="hudXp">0</span> XP</div>
+      <button class="xp-reset hud-reset" type="button" title="รีเซ็ตคะแนนสำหรับผู้เล่นคนใหม่">↺ รีเซ็ต</button>
+    </div>
   </div>
 
   <!-- ===== Navbar ===== -->
@@ -254,6 +257,10 @@
       <div class="rank" data-min="400">🛡️ HACKER<small>400 XP</small></div>
       <div class="rank" data-min="800">🚀 IT MASTER<small>800 XP</small></div>
     </div>
+    <div class="new-player reveal">
+      <button class="xp-reset btn btn-hot" type="button">🔄 เริ่มใหม่ สำหรับผู้เล่นคนต่อไป</button>
+      <p>ล้างคะแนน XP และเริ่มทุกเกมใหม่ตั้งแต่ต้น</p>
+    </div>
   </section>
 
   <!-- ===== JOIN ===== -->
@@ -339,6 +346,6 @@
   <div id="toast"></div>
   <div id="careerTip" role="tooltip"></div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

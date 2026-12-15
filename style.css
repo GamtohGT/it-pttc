@@ -572,3 +572,15 @@ button { font-family: inherit; cursor: pointer; }
   .sc-bar { grid-area: bar; } .sc-head { grid-area: head; } .sc-qr { grid-area: qr; width: 110px; padding: 7px; border-radius: 10px; }
   .sc-name { grid-area: name; min-height: 0; font-size: 14px; align-self: end; } .sc-btn { grid-area: btn; align-self: start; text-align: center; padding: 9px; }
 }
+
+/* ===== ปุ่มรีเซ็ตคะแนน ===== */
+.hud-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hud-reset {
+  padding: 3px 9px; font-size: 12px; font-family: var(--f-thh); font-weight: 600;
+  color: var(--mag); background: rgba(255,90,172,.1); border: 1px solid var(--mag); transition: .2s;
+}
+.hud-reset:hover { background: var(--mag); color: #fff; box-shadow: var(--glow-m); }
+.xp-reset.armed { background: var(--yellow) !important; border-color: var(--yellow) !important; color: #2a2000 !important; box-shadow: 0 0 16px var(--yellow) !important; animation: shake .4s; }
+.new-player { text-align: center; margin-top: 26px; }
+.new-player p { color: var(--mute); font-size: 14px; margin-top: 8px; }
+.hud-xp { font-size: 17px; color: #fff; }
