@@ -584,3 +584,23 @@ button { font-family: inherit; cursor: pointer; }
 .new-player { text-align: center; margin-top: 26px; }
 .new-player p { color: var(--mute); font-size: 14px; margin-top: 8px; }
 .hud-xp { font-size: 17px; color: #fff; }
+
+/* ===== ลิงก์ไปเกม Typing Battle ===== */
+.tb-promo {
+  display: flex; align-items: center; gap: 20px; margin-top: 22px; padding: 18px 24px;
+  background: linear-gradient(90deg, rgba(255,90,172,.18), rgba(66,180,255,.12)); border: 1px solid var(--mag);
+  box-shadow: var(--glow-m); transition: transform .3s, box-shadow .3s;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.tb-promo:hover { transform: translateY(-4px); box-shadow: 0 0 30px rgba(255,90,172,.6); }
+.tb-promo-ic { font-size: 52px; animation: hover 2.5s ease-in-out infinite; }
+.tb-promo-txt { flex: 1; display: flex; flex-direction: column; }
+.tb-promo-txt small { color: var(--yellow); font-size: 11px; }
+.tb-promo-txt b { font-family: var(--f-tech); font-size: 28px; letter-spacing: 2px; color: #fff; text-shadow: var(--glow-m); }
+.tb-promo-txt > span { color: var(--text); font-size: 15px; }
+.tb-promo-go { padding: 10px 24px; background: var(--mag); color: #fff; font-family: var(--f-thh); font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) {
+  .tb-promo { flex-wrap: wrap; gap: 12px; padding: 16px; }
+  .tb-promo-ic { font-size: 40px; }
+  .tb-promo-go { width: 100%; text-align: center; }
+}

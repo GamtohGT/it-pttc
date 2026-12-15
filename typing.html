@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Battle | IT Pathum Tech</title>
+  <meta name="description" content="เกมต่อสู้ด้วยการพิมพ์ แผนกวิชาเทคโนโลยีสารสนเทศ วิทยาลัยเทคนิคปทุมธานี">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=Doto:wght@700;900&family=Kodchasan:wght@500;600;700&family=Anuphan:wght@300;400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="typing.css?v=1">
+</head>
+<body class="tb-page">
+
+  <div class="scanlines"></div>
+  <div class="grid-floor"></div>
+
+  <!-- HUD XP (ใช้คะแนนร่วมกับหน้าหลัก) -->
+  <div id="hud">
+    <div class="hud-rank" id="hudRank">ROOKIE</div>
+    <div class="hud-bar"><span id="hudFill"></span></div>
+    <div class="hud-row">
+      <div class="hud-xp"><span id="hudXp">0</span> XP</div>
+      <button class="xp-reset hud-reset" type="button" title="รีเซ็ตคะแนนสำหรับผู้เล่นคนใหม่">↺ รีเซ็ต</button>
+    </div>
+  </div>
+
+  <header class="nav scrolled">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.png" alt="โลโก้แผนกวิชาเทคโนโลยีสารสนเทศ" class="logo-img">
+      <span class="logo-text">PATHUM<b>TECH</b></span>
+    </a>
+    <a href="index.html#games" class="btn btn-ghost tb-back">← กลับหน้าหลัก</a>
+  </header>
+
+  <main class="tb">
+
+    <!-- ===== หน้าเริ่ม ===== -->
+    <section class="tb-start" id="tbStart">
+      <p class="tag mono">&gt; LOAD battle.exe</p>
+      <h1 class="glitch" data-text="TYPING BATTLE">TYPING BATTLE</h1>
+      <p class="tb-sub">⚔️ พิมพ์คำศัพท์ให้ถูก เพื่อยิงเลเซอร์โจมตีไวรัส! พิมพ์ไม่ทัน = โดนโจมตีกลับ</p>
+
+      <div class="tb-lang">
+        <button class="tb-lang-btn active" data-lang="th"><b>ก ข ค</b><span>ภาษาไทย</span></button>
+        <button class="tb-lang-btn" data-lang="en"><b>A B C</b><span>English</span></button>
+      </div>
+
+      <ul class="tb-how">
+        <li><span>⌨️</span>พิมพ์คำที่ขึ้นบนจอให้ถูก ระบบจะโจมตีให้อัตโนมัติ</li>
+        <li><span>⏱️</span>ต้องพิมพ์ให้ทันก่อนแถบเวลาหมด ไม่งั้นศัตรูจะโจมตีเรา</li>
+        <li><span>🔥</span>พิมพ์ถูกต่อเนื่องเป็น COMBO ดาเมจแรงขึ้น และได้ฟื้นพลัง</li>
+        <li><span>👾</span>ชนะศัตรูให้ครบ 5 ตัว รวมถึงบอสใหญ่!</li>
+      </ul>
+      <p class="tb-kb-hint" id="tbKbHint">💡 เปลี่ยนแป้นพิมพ์เป็น <b>ภาษาไทย</b> ก่อนเริ่ม (กดปุ่ม <kbd>~</kbd> หรือ <kbd>Alt</kbd>+<kbd>Shift</kbd>)</p>
+
+      <button class="btn btn-hot tb-go" id="tbGo">⚔️ เริ่มต่อสู้!</button>
+    </section>
+
+    <!-- ===== สนามต่อสู้ ===== -->
+    <section class="tb-arena" id="tbArena" hidden>
+      <div class="tb-top mono">
+        <span>ENEMY <b id="tbWave">1</b>/5</span>
+        <span>COMBO <b id="tbCombo">0</b></span>
+        <span>WPM <b id="tbLiveWpm">0</b></span>
+        <span>TIME <b id="tbTime">0</b>s</span>
+      </div>
+
+      <div class="tb-field" id="tbField">
+        <div class="fighter me" id="tbMe">
+          <div class="f-avatar">🧑‍💻</div>
+          <div class="f-name">YOU</div>
+          <div class="hp"><span id="tbMeHp"></span></div>
+          <div class="hp-num mono"><b id="tbMeHpNum">100</b>/100</div>
+        </div>
+
+        <div class="tb-vs">VS</div>
+
+        <div class="fighter foe" id="tbFoe">
+          <div class="f-avatar" id="tbFoeIc">👾</div>
+          <div class="f-name" id="tbFoeName">BUG</div>
+          <div class="hp foe-hp"><span id="tbFoeHp"></span></div>
+          <div class="hp-num mono"><b id="tbFoeHpNum">60</b>/<span id="tbFoeHpMax">60</span></div>
+        </div>
+        <div class="tb-laser" id="tbLaser"></div>
+        <div class="tb-banner" id="tbBanner"></div>
+      </div>
+
+      <div class="tb-wordbox">
+        <div class="tb-timer"><span id="tbTimer"></span></div>
+        <div class="tb-word" id="tbWord">...</div>
+        <div class="tb-next">ถัดไป: <span id="tbNext">...</span></div>
+        <div class="tb-progress"><span id="tbProg"></span></div>
+        <input id="tbInput" class="tb-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ตรงนี้...">
+        <button class="tb-giveup" id="tbGiveUp" type="button">🏳️ ยอมแพ้</button>
+      </div>
+    </section>
+
+    <!-- ===== สรุปผล ===== -->
+    <section class="tb-result" id="tbResult" hidden>
+      <h2 class="tb-res-title" id="tbResTitle">VICTORY!</h2>
+      <p class="tb-res-sub" id="tbResSub"></p>
+      <div class="tb-wpm-big">
+        <b id="tbResWpm">0</b>
+        <span>WPM</span>
+      </div>
+      <p class="tb-rank" id="tbResRank"></p>
+      <div class="tb-stats">
+        <div><b id="tbResAcc">0%</b><span>ความแม่นยำ</span></div>
+        <div><b id="tbResWords">0</b><span>คำที่พิมพ์ได้</span></div>
+        <div><b id="tbResCombo">0</b><span>COMBO สูงสุด</span></div>
+        <div><b id="tbResFoes">0/5</b><span>ศัตรูที่ชนะ</span></div>
+        <div><b id="tbResTime">0s</b><span>เวลาที่ใช้</span></div>
+        <div><b id="tbResXp">+0</b><span>XP ที่ได้</span></div>
+      </div>
+      <p class="tb-wpm-note">WPM = จำนวนคำต่อนาที (นับ 5 ตัวอักษร = 1 คำ ตามมาตรฐานสากล)</p>
+      <div class="tb-res-btns">
+        <button class="btn btn-hot" id="tbAgain">⚔️ เล่นอีกครั้ง</button>
+        <a class="btn btn-ghost" href="index.html#games">← กลับหน้าหลัก</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="typing.js?v=1"></script>
+</body>
+</html>
